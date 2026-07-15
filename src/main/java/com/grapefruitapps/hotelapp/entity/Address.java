@@ -49,4 +49,9 @@ public class Address {
         this.houseNumber = houseNumber;
         this.postCode = postCode;
     }
+
+    @Override
+    public String toString() {
+        return String.join(", ", houseNumber, street, city, postCode, country);
+    }
 }
