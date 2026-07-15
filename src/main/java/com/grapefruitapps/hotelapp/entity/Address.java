@@ -18,17 +18,17 @@ public class Address {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "country", nullable = false, length = 100)
-    private String country;
-
-    @Column(name = "city", nullable = false, length = 100)
-    private String city;
+    @Column(name = "house_number", nullable = false, length = 10)
+    private String houseNumber;
 
     @Column(name = "street", nullable = false, length = 100)
     private String street;
 
-    @Column(name = "house_number", nullable = false, length = 10)
-    private String houseNumber;
+    @Column(name = "city", nullable = false, length = 100)
+    private String city;
+
+    @Column(name = "country", nullable = false, length = 100)
+    private String country;
 
     @Column(name = "post_code", nullable = false, length = 10)
     private String postCode;
@@ -37,16 +37,16 @@ public class Address {
     private Hotel hotel;
 
     public Address(
-            String country,
-            String city,
-            String street,
             String houseNumber,
-            String postCode
+                   String street,
+                   String city,
+                   String country,
+                   String postCode
     ) {
-        this.country = country;
-        this.city = city;
-        this.street = street;
         this.houseNumber = houseNumber;
+        this.street = street;
+        this.city = city;
+        this.country = country;
         this.postCode = postCode;
     }
 

@@ -15,17 +15,17 @@ public class Contacts {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "email", nullable = false, unique = true, length = 100)
-    private String email;
-
     @Column(name = "phone", nullable = false, unique = true, length = 20)
     private String phone;
+
+    @Column(name = "email", nullable = false, unique = true, length = 100)
+    private String email;
 
     @OneToOne(mappedBy = "contacts")
     private Hotel hotel;
 
-    public Contacts(String email, String phone) {
-        this.email = email;
+    public Contacts(String phone, String email) {
         this.phone = phone;
+        this.email = email;
     }
 }

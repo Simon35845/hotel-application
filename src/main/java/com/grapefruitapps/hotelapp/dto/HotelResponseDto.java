@@ -1,6 +1,6 @@
 package com.grapefruitapps.hotelapp.dto;
 
-public record HotelDto(
+public record HotelResponseDto(
         Long id,
         String name,
         String description,

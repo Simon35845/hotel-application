@@ -8,8 +8,22 @@ import java.util.List;
 
 @Component
 public class HotelMapper {
-    public HotelDto toHotelDto(Hotel hotel){
-        return new HotelDto(
+    private final AddressMapper addressMapper;
+    private final ContactsMapper contactsMapper;
+    private final ScheduleMapper scheduleMapper;
+
+    public HotelMapper(
+            AddressMapper addressMapper,
+            ContactsMapper contactsMapper,
+            ScheduleMapper scheduleMapper
+    ) {
+        this.addressMapper = addressMapper;
+        this.contactsMapper = contactsMapper;
+        this.scheduleMapper = scheduleMapper;
+    }
+
+    public HotelResponseDto mapToDto(Hotel hotel){
+        return new HotelResponseDto(
                 hotel.getId(),
                 hotel.getName(),
                 hotel.getDescription(),
@@ -18,40 +32,27 @@ public class HotelMapper {
         );
     }
 
-    public HotelExtendedDto toHotelExtendedDto(Hotel hotel){
-        return new HotelExtendedDto(
+    public HotelExtendedResponseDto mapToExtendedDto(Hotel hotel){
+        return new HotelExtendedResponseDto(
                 hotel.getId(),
                 hotel.getName(),
                 hotel.getDescription(),
                 hotel.getBrand(),
-                toAddressDto(hotel.getAddress()),
-                toContactsDto(hotel.getContacts()),
-                toScheduleDto(hotel.getSchedule()),
+                addressMapper.mapToDto(hotel.getAddress()),
+                contactsMapper.mapToDto(hotel.getContacts()),
+                scheduleMapper.mapToDto(hotel.getSchedule()),
                 mapAmenitiesToStrings(hotel.getAmenities())
         );
     }
 
-    private AddressDto toAddressDto(Address address){
-        return new AddressDto(
-                address.getHouseNumber(),
-                address.getStreet(),
-                address.getCity(),
-                address.getCountry(),
-                address.getPostCode()
-        );
-    }
-
-    private ContactsDto toContactsDto(Contacts contacts){
-        return new ContactsDto(
-                contacts.getPhone(),
-                contacts.getEmail()
-        );
-    }
-
-    private ScheduleDto toScheduleDto(Schedule schedule){
-        return new ScheduleDto(
-                schedule.getCheckIn(),
-                schedule.getCheckOut()
+    public Hotel mapToEntity(HotelCreateRequestDto hotelDto){
+        return new Hotel(
+                hotelDto.name(),
+                hotelDto.description(),
+                hotelDto.brand(),
+                addressMapper.mapToEntity(hotelDto.address()),
+                contactsMapper.mapToEntity(hotelDto.contacts()),
+                scheduleMapper.mapToEntity(hotelDto.arrivalTime())
         );
     }
 
