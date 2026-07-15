@@ -3,7 +3,6 @@ package com.grapefruitapps.hotelapp.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalTime;
 import java.util.List;
 
 @Entity
@@ -33,11 +32,9 @@ public class Hotel {
     @JoinColumn(name = "contacts_id")
     private Contacts contacts;
 
-    @Column(name = "check_in", nullable = false)
-    private LocalTime checkIn;
-
-    @Column(name = "check_out")
-    private LocalTime checkOut;
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "schedule_id")
+    private Schedule schedule;
 
     @ManyToMany
     @JoinTable(
@@ -49,19 +46,17 @@ public class Hotel {
 
     public Hotel(
             String name,
-            String description,
-            String brand,
-            Address address,
-            Contacts contacts,
-            LocalTime checkIn,
-            LocalTime checkOut
+                 String description,
+                 String brand,
+                 Address address,
+                 Contacts contacts,
+                 Schedule schedule
     ) {
         this.name = name;
         this.description = description;
         this.brand = brand;
         this.address = address;
         this.contacts = contacts;
-        this.checkIn = checkIn;
-        this.checkOut = checkOut;
+        this.schedule = schedule;
     }
 }

@@ -9,7 +9,7 @@ public record HotelExtendedDto (
         String brand,
         AddressDto address,
         ContactsDto contacts,
-        ArrivalTimeDto arrivalTime,
+        ScheduleDto arrivalTime,
         List<String> amenities
 ){
 }
