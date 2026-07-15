@@ -36,12 +36,7 @@ public class Hotel {
     @JoinColumn(name = "schedule_id")
     private Schedule schedule;
 
-    @ManyToMany
-    @JoinTable(
-            name = "hotels_amenities",
-            joinColumns = @JoinColumn(name = "hotel_id"),
-            inverseJoinColumns = @JoinColumn(name = "amenity_id")
-    )
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "hotel", cascade = CascadeType.ALL)
     private List<Amenity> amenities;
 
     public Hotel(

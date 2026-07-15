@@ -1,5 +1,6 @@
 package com.grapefruitapps.hotelapp.controller;
 
+import com.grapefruitapps.hotelapp.dto.AmenitiesDto;
 import com.grapefruitapps.hotelapp.dto.HotelCreateRequestDto;
 import com.grapefruitapps.hotelapp.dto.HotelExtendedResponseDto;
 import com.grapefruitapps.hotelapp.dto.HotelResponseDto;
@@ -38,5 +39,14 @@ public class HotelController {
             ) {
         HotelResponseDto hotel = hotelService.createHotel(hotelDto);
         return ResponseEntity.ok(hotel);
+    }
+
+    @PostMapping("/hotels/{id}/amenities")
+    public ResponseEntity<Void> addAmenities(
+            @PathVariable Long id,
+            @RequestBody AmenitiesDto amenitiesDto
+    ) {
+        hotelService.addAmenities(id, amenitiesDto);
+        return ResponseEntity.ok().build();
     }
 }

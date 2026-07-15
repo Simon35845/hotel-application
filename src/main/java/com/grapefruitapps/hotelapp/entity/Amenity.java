@@ -5,8 +5,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.List;
-
 @Entity
 @Table(name = "amenities")
 @NoArgsConstructor
@@ -20,8 +18,9 @@ public class Amenity {
     @Column(name = "name", nullable = false, unique = true, length = 100)
     private String name;
 
-    @ManyToMany(mappedBy = "amenities")
-    private List<Hotel> hotels;
+    @ManyToOne
+    @JoinColumn(name = "hotel_id", nullable = false)
+    private Hotel hotel;
 
     public Amenity(String name) {
         this.name = name;
