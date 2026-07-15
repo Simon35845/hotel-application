@@ -1,9 +1,6 @@
 package com.grapefruitapps.hotelapp.service;
 
-import com.grapefruitapps.hotelapp.dto.AmenitiesDto;
-import com.grapefruitapps.hotelapp.dto.HotelCreateRequestDto;
-import com.grapefruitapps.hotelapp.dto.HotelResponseDto;
-import com.grapefruitapps.hotelapp.dto.HotelExtendedResponseDto;
+import com.grapefruitapps.hotelapp.dto.*;
 import com.grapefruitapps.hotelapp.entity.Amenity;
 import com.grapefruitapps.hotelapp.entity.Hotel;
 import com.grapefruitapps.hotelapp.mapper.AmenityMapper;
@@ -21,13 +18,14 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 public class HotelService {
+
     private final HotelRepository hotelRepository;
     private final HotelMapper hotelMapper;
     private final AmenityMapper amenityMapper;
 
     public List<HotelResponseDto> getHotels() {
         log.info("Get all hotels");
-        List<Hotel> hotels = hotelRepository.findAll();
+        List<Hotel> hotels = hotelRepository.findAllHotelsWithAddressesAndContacts();
         log.info("Found {} hotels", hotels.size());
         return hotels.stream()
                 .map(hotelMapper::mapToDto)
@@ -36,7 +34,7 @@ public class HotelService {
 
     public HotelExtendedResponseDto getHotelById(Long id) {
         log.info("Finding hotel by id = {} ", id);
-        Hotel hotel = hotelRepository.findById(id).orElseThrow(
+        Hotel hotel = hotelRepository.findHotelByIdWithAllData(id).orElseThrow(
                 () -> new EntityNotFoundException("Not found hotel by id: " + id)
         );
         log.info("Found hotel with id = {}, name = {}", id, hotel.getName());
