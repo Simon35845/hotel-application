@@ -11,14 +11,19 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class HotelService {
+
+    private static final int MAX_COUNT_OF_AMENITIES = 25;
+    private static final int MAX_LENGTH_OF_AMENITY_NAME = 100;
 
     private final HotelRepository hotelRepository;
     private final AmenityRepository amenityRepository;
@@ -35,7 +40,7 @@ public class HotelService {
     public HotelExtendedResponseDto getHotelById(Long id) {
         log.info("Finding hotel by id = {} ", id);
         Hotel hotel = hotelRepository.findHotelByIdWithAllData(id).orElseThrow(
-                () -> new EntityNotFoundException("Not found hotel by id: " + id)
+                () -> new EntityNotFoundException("Not found hotel by id = " + id)
         );
         log.info("Found hotel with id = {}, name = {}", id, hotel.getName());
         return hotelMapper.mapToExtendedDto(hotel);
@@ -66,18 +71,24 @@ public class HotelService {
     }
 
     @Transactional
-    public void addAmenities(Long hotelId, List<String> amenityStrings) {
+    public void addAmenities(Long hotelId, List<String> amenities) {
         log.info("Adding amenities to hotel with id = {} ", hotelId);
 
         if (!hotelRepository.existsById(hotelId)) {
             throw new EntityNotFoundException("Not found hotel by id: " + hotelId);
         }
+
+        List<String> processedAmenities = Collections.emptyList();
+        if (amenities != null && !amenities.isEmpty()) {
+            processedAmenities = processAmenities(amenities);
+        }
+
         amenityRepository.deleteByHotelId(hotelId);
 
-        if (amenityStrings != null && !amenityStrings.isEmpty()) {
-            amenityStrings.forEach(string ->
+        if (!processedAmenities.isEmpty()) {
+            processedAmenities.forEach(string ->
                     amenityRepository.insertAmenities(string, hotelId));
-            log.info("{} amenities was added to hotel with id = {} ", amenityStrings.size(), hotelId);
+            log.info("{} amenities was added to hotel with id = {} ", processedAmenities.size(), hotelId);
         }
     }
 
@@ -101,7 +112,34 @@ public class HotelService {
             case "city" -> hotelRepository.countHotelsByCities();
             case "country" -> hotelRepository.countHotelsByCountries();
             case "amenities" -> hotelRepository.countHotelsByAmenities();
-            default -> throw new IllegalArgumentException("Invalid parameter");
+            default -> throw new IllegalArgumentException("Invalid histogram parameter");
         };
+    }
+
+    private List<String> processAmenities(List<String> amenities) {
+        List<String> filteredAmenities = amenities.stream()
+                .filter(Objects::nonNull)
+                .filter(string -> !string.isBlank())
+                .distinct()
+                .toList();
+
+        validateAmenityArraySize(filteredAmenities);
+        filteredAmenities.forEach(this::validateAmenityName);
+        return filteredAmenities;
+    }
+
+    private void validateAmenityArraySize(List<String> amenities) {
+        if (amenities.size() > MAX_COUNT_OF_AMENITIES) {
+            throw new IllegalArgumentException(
+                    String.format("Count of amenities must be less than %d", MAX_COUNT_OF_AMENITIES));
+        }
+    }
+
+    private void validateAmenityName(String amenityName) {
+        if (amenityName.length() > MAX_LENGTH_OF_AMENITY_NAME) {
+            throw new IllegalArgumentException(
+                    String.format("Amenity name cannot exceed %d characters ", MAX_LENGTH_OF_AMENITY_NAME)
+            );
+        }
     }
 }

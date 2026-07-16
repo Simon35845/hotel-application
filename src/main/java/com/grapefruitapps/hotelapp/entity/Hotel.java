@@ -37,7 +37,6 @@ public class Hotel {
     @JoinColumn(name = "schedule_id")
     private Schedule schedule;
 
-    @Setter(AccessLevel.NONE)
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "hotel")
     private List<Amenity> amenities = new ArrayList<>();
 
@@ -55,14 +54,5 @@ public class Hotel {
         this.address = address;
         this.contacts = contacts;
         this.schedule = schedule;
-    }
-
-    public void addAmenities(List<Amenity> newAmenities){
-        newAmenities.forEach(this::addAmenity);
-    }
-
-    private void addAmenity(Amenity amenity){
-        amenities.add(amenity);
-        amenity.setHotel(this);
     }
 }
