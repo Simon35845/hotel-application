@@ -2,6 +2,7 @@ package com.grapefruitapps.hotelapp.controller;
 
 import com.grapefruitapps.hotelapp.dto.*;
 import com.grapefruitapps.hotelapp.service.HotelService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,16 +11,13 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/property-view")
+@RequiredArgsConstructor
 public class HotelController {
     private final HotelService hotelService;
 
-    public HotelController(HotelService hotelService) {
-        this.hotelService = hotelService;
-    }
-
     @GetMapping("/hotels")
-    public ResponseEntity<List<HotelResponseDto>> getHotels() {
-        List<HotelResponseDto> hotels = hotelService.getHotels();
+    public ResponseEntity<List<HotelResponseDto>> getAllHotels() {
+        List<HotelResponseDto> hotels = hotelService.getAllHotels();
         return ResponseEntity.ok(hotels);
     }
 
@@ -31,10 +29,22 @@ public class HotelController {
         return ResponseEntity.ok(hotel);
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<List<HotelResponseDto>> getHotelsByFilter(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String brand,
+            @RequestParam(required = false) String city,
+            @RequestParam(required = false) String country,
+            @RequestParam(required = false) String amenity
+    ) {
+        List<HotelResponseDto> hotels = hotelService.getHotelsByFilter(name, brand, city, country, amenity);
+        return ResponseEntity.ok(hotels);
+    }
+
     @PostMapping("/hotels")
     public ResponseEntity<HotelResponseDto> createHotel(
             @RequestBody HotelCreateRequestDto hotelRequest
-            ) {
+    ) {
         HotelResponseDto hotelResponse = hotelService.createHotel(hotelRequest);
         return ResponseEntity.ok(hotelResponse);
     }

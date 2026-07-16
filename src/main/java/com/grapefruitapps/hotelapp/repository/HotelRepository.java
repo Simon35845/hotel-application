@@ -16,8 +16,9 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             SELECT h FROM Hotel h
             LEFT JOIN FETCH h.address
             LEFT JOIN FETCH h.contacts
+            ORDER BY h.id
             """)
-    List<Hotel> findAllHotelsWithAddressesAndContacts();
+    List<Hotel> getAllHotelsWithAddressesAndContacts();
 
     @Query("""
             SELECT h FROM Hotel h
@@ -30,32 +31,47 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
     Optional<Hotel> findHotelByIdWithAllData(@Param("id") Long id);
 
     @Query("""
-            SELECT h.brand, COUNT (h.id)
-            FROM Hotel h
+            SELECT DISTINCT h FROM Hotel h
+            LEFT JOIN FETCH h.address ad
+            LEFT JOIN FETCH h.amenities am
+            WHERE (:name IS NULL OR h.name = :name)
+            AND (:brand IS NULL OR h.brand = :brand)
+            AND (:city IS NULL OR ad.city = :city)
+            AND (:country IS NULL OR ad.country = :country)
+            AND (:amenity IS NULL OR am.name = :amenity)
+            ORDER BY h.id
+            """)
+    List<Hotel> getHotelsByFilter(
+            @Param("name") String name,
+            @Param("brand") String brand,
+            @Param("city") String city,
+            @Param("country") String country,
+            @Param("amenity") String amenity
+    );
+
+    @Query("""
+            SELECT h.brand, COUNT (h.id) FROM Hotel h
             GROUP BY h.brand
             """)
     List<Object[]> countHotelsByBrands();
 
     @Query("""
-            SELECT ad.city, COUNT (h.id)
-            FROM Hotel h
-            JOIN h.address ad
+            SELECT ad.city, COUNT (h.id) FROM Hotel h
+            INNER JOIN h.address ad
             GROUP BY ad.city
             """)
     List<Object[]> countHotelsByCities();
 
     @Query("""
-            SELECT ad.country, COUNT (h.id)
-            FROM Hotel h
-            JOIN h.address ad
+            SELECT ad.country, COUNT (h.id) FROM Hotel h
+            INNER JOIN h.address ad
             GROUP BY ad.country
             """)
     List<Object[]> countHotelsByCountries();
 
     @Query("""
-            SELECT am.name, COUNT (h.id)
-            FROM Hotel h
-            JOIN h.amenities am
+            SELECT am.name, COUNT (h.id) FROM Hotel h
+            INNER JOIN h.amenities am
             GROUP BY am.name
             """)
     List<Object[]> countHotelsByAmenities();

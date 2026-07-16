@@ -24,13 +24,12 @@ public class HotelService {
     private final AmenityRepository amenityRepository;
     private final HotelMapper hotelMapper;
 
-    public List<HotelResponseDto> getHotels() {
+    public List<HotelResponseDto> getAllHotels() {
         log.info("Get all hotels");
-        List<Hotel> hotels = hotelRepository.findAllHotelsWithAddressesAndContacts();
+        List<Hotel> hotels = hotelRepository.getAllHotelsWithAddressesAndContacts();
+
         log.info("Found {} hotels", hotels.size());
-        return hotels.stream()
-                .map(hotelMapper::mapToDto)
-                .toList();
+        return hotelMapper.mapToDtoList(hotels);
     }
 
     public HotelExtendedResponseDto getHotelById(Long id) {
@@ -40,6 +39,21 @@ public class HotelService {
         );
         log.info("Found hotel with id = {}, name = {}", id, hotel.getName());
         return hotelMapper.mapToExtendedDto(hotel);
+    }
+
+    public List<HotelResponseDto> getHotelsByFilter(
+            String name,
+            String brand,
+            String city,
+            String country,
+            String amenity
+    ) {
+        log.info("Get hotels by filter: name = {}, brand = {}, city = {}, country = {}, amenity = {}",
+                name, brand, city, country, amenity);
+        List<Hotel> hotels = hotelRepository.getHotelsByFilter(name, brand, city, country, amenity);
+
+        log.info("Found {} hotels", hotels.size());
+        return hotelMapper.mapToDtoList(hotels);
     }
 
     @Transactional
@@ -55,7 +69,7 @@ public class HotelService {
     public void addAmenities(Long hotelId, List<String> amenityStrings) {
         log.info("Adding amenities to hotel with id = {} ", hotelId);
 
-        if(!hotelRepository.existsById(hotelId)){
+        if (!hotelRepository.existsById(hotelId)) {
             throw new EntityNotFoundException("Not found hotel by id: " + hotelId);
         }
         amenityRepository.deleteByHotelId(hotelId);
