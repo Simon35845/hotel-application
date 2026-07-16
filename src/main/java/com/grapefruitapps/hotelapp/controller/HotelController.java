@@ -2,8 +2,10 @@ package com.grapefruitapps.hotelapp.controller;
 
 import com.grapefruitapps.hotelapp.dto.*;
 import com.grapefruitapps.hotelapp.service.HotelService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,6 +14,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/property-view")
 @RequiredArgsConstructor
+@Validated
 public class HotelController {
     private final HotelService hotelService;
 
@@ -43,7 +46,7 @@ public class HotelController {
 
     @PostMapping("/hotels")
     public ResponseEntity<HotelResponseDto> createHotel(
-            @RequestBody HotelCreateRequestDto hotelRequest
+            @RequestBody @Valid HotelCreateRequestDto hotelRequest
     ) {
         HotelResponseDto hotelResponse = hotelService.createHotel(hotelRequest);
         return ResponseEntity.ok(hotelResponse);
