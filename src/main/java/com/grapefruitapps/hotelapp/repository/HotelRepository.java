@@ -28,4 +28,35 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             WHERE h.id = :id
             """)
     Optional<Hotel> findHotelByIdWithAllData(@Param("id") Long id);
+
+    @Query("""
+            SELECT h.brand, COUNT (h.id)
+            FROM Hotel h
+            GROUP BY h.brand
+            """)
+    List<Object[]> countHotelsByBrands();
+
+    @Query("""
+            SELECT ad.city, COUNT (h.id)
+            FROM Hotel h
+            JOIN h.address ad
+            GROUP BY ad.city
+            """)
+    List<Object[]> countHotelsByCities();
+
+    @Query("""
+            SELECT ad.country, COUNT (h.id)
+            FROM Hotel h
+            JOIN h.address ad
+            GROUP BY ad.country
+            """)
+    List<Object[]> countHotelsByCountries();
+
+    @Query("""
+            SELECT am.name, COUNT (h.id)
+            FROM Hotel h
+            JOIN h.amenities am
+            GROUP BY am.name
+            """)
+    List<Object[]> countHotelsByAmenities();
 }

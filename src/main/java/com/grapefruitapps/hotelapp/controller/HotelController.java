@@ -1,9 +1,6 @@
 package com.grapefruitapps.hotelapp.controller;
 
-import com.grapefruitapps.hotelapp.dto.AmenitiesDto;
-import com.grapefruitapps.hotelapp.dto.HotelCreateRequestDto;
-import com.grapefruitapps.hotelapp.dto.HotelExtendedResponseDto;
-import com.grapefruitapps.hotelapp.dto.HotelResponseDto;
+import com.grapefruitapps.hotelapp.dto.*;
 import com.grapefruitapps.hotelapp.service.HotelService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,18 +32,26 @@ public class HotelController {
 
     @PostMapping("/hotels")
     public ResponseEntity<HotelResponseDto> createHotel(
-            @RequestBody HotelCreateRequestDto hotelDto
+            @RequestBody HotelCreateRequestDto hotelRequest
             ) {
-        HotelResponseDto hotel = hotelService.createHotel(hotelDto);
-        return ResponseEntity.ok(hotel);
+        HotelResponseDto hotelResponse = hotelService.createHotel(hotelRequest);
+        return ResponseEntity.ok(hotelResponse);
     }
 
     @PostMapping("/hotels/{id}/amenities")
     public ResponseEntity<Void> addAmenities(
             @PathVariable Long id,
-            @RequestBody AmenitiesDto amenitiesDto
+            @RequestBody AmenitiesDto amenities
     ) {
-        hotelService.addAmenities(id, amenitiesDto);
+        hotelService.addAmenities(id, amenities);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/histogram/{param}")
+    public ResponseEntity<HistogramDto> getHotelById(
+            @PathVariable String param
+    ) {
+        HistogramDto histogram = hotelService.getHistogramByParam(param);
+        return ResponseEntity.ok(histogram);
     }
 }
