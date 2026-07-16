@@ -21,7 +21,7 @@ public class Hotel {
     @Column(name = "description", length = 1000)
     private String description;
 
-    @Column(name = "brand", length = 50)
+    @Column(name = "brand", nullable = false, length = 50)
     private String brand;
 
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
