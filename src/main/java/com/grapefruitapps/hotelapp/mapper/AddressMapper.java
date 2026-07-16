@@ -5,9 +5,8 @@ import com.grapefruitapps.hotelapp.entity.Address;
 import org.springframework.stereotype.Component;
 
 @Component
-public class AddressMapper implements Mapper<Address, AddressDto> {
+public class AddressMapper {
 
-    @Override
     public Address mapToEntity(AddressDto addressDto) {
         return new Address(
                 addressDto.houseNumber(),
@@ -18,7 +17,6 @@ public class AddressMapper implements Mapper<Address, AddressDto> {
         );
     }
 
-    @Override
     public AddressDto mapToDto(Address address) {
         return new AddressDto(
                 address.getHouseNumber(),

@@ -8,10 +8,9 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 @Component
-public class ScheduleMapper implements Mapper<Schedule, ScheduleDto> {
+public class ScheduleMapper {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
-    @Override
     public Schedule mapToEntity(ScheduleDto scheduleDto) {
         return new Schedule(
                 LocalTime.parse(scheduleDto.checkIn(), FORMATTER),
@@ -19,7 +18,6 @@ public class ScheduleMapper implements Mapper<Schedule, ScheduleDto> {
         );
     }
 
-    @Override
     public ScheduleDto mapToDto(Schedule schedule) {
         return new ScheduleDto(
                 schedule.getCheckIn().format(FORMATTER),

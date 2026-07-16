@@ -5,15 +5,12 @@ import com.grapefruitapps.hotelapp.entity.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-
 @Component
 @RequiredArgsConstructor
 public class HotelMapper {
     private final AddressMapper addressMapper;
     private final ContactsMapper contactsMapper;
     private final ScheduleMapper scheduleMapper;
-    private final AmenityMapper amenityMapper;
 
     public HotelResponseDto mapToDto(Hotel hotel){
         return new HotelResponseDto(
@@ -34,7 +31,9 @@ public class HotelMapper {
                 addressMapper.mapToDto(hotel.getAddress()),
                 contactsMapper.mapToDto(hotel.getContacts()),
                 scheduleMapper.mapToDto(hotel.getSchedule()),
-                amenityMapper.mapToStrings(hotel.getAmenities())
+                hotel.getAmenities().stream()
+                        .map(Amenity::getName)
+                        .toList()
         );
     }
 

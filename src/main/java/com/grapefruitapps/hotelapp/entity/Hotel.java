@@ -37,7 +37,8 @@ public class Hotel {
     @JoinColumn(name = "schedule_id")
     private Schedule schedule;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "hotel", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Setter(AccessLevel.NONE)
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "hotel")
     private List<Amenity> amenities = new ArrayList<>();
 
     public Hotel(
@@ -54,5 +55,14 @@ public class Hotel {
         this.address = address;
         this.contacts = contacts;
         this.schedule = schedule;
+    }
+
+    public void addAmenities(List<Amenity> newAmenities){
+        newAmenities.forEach(this::addAmenity);
+    }
+
+    private void addAmenity(Amenity amenity){
+        amenities.add(amenity);
+        amenity.setHotel(this);
     }
 }

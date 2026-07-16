@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/property-view")
@@ -41,17 +42,17 @@ public class HotelController {
     @PostMapping("/hotels/{id}/amenities")
     public ResponseEntity<Void> addAmenities(
             @PathVariable Long id,
-            @RequestBody AmenitiesDto amenities
+            @RequestBody List<String> amenities
     ) {
         hotelService.addAmenities(id, amenities);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("/histogram/{param}")
-    public ResponseEntity<HistogramDto> getHotelById(
+    public ResponseEntity<Map<String, Long>> getHotelById(
             @PathVariable String param
     ) {
-        HistogramDto histogram = hotelService.getHistogramByParam(param);
+        Map<String, Long> histogram = hotelService.getHistogramByParam(param);
         return ResponseEntity.ok(histogram);
     }
 }
