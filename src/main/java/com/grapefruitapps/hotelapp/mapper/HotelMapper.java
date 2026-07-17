@@ -14,8 +14,8 @@ public class HotelMapper {
     private final ContactsMapper contactsMapper;
     private final ScheduleMapper scheduleMapper;
 
-    public Hotel mapToEntity(HotelCreateRequestDto hotelDto){
-        return new Hotel(
+    public Hotel mapToEntity(HotelCreateRequestDto hotelDto) {
+        Hotel hotel = new Hotel(
                 hotelDto.name(),
                 hotelDto.description(),
                 hotelDto.brand(),
@@ -23,9 +23,13 @@ public class HotelMapper {
                 contactsMapper.mapToEntity(hotelDto.contacts()),
                 scheduleMapper.mapToEntity(hotelDto.arrivalTime())
         );
+        hotel.getAddress().setHotel(hotel);
+        hotel.getContacts().setHotel(hotel);
+        hotel.getSchedule().setHotel(hotel);
+        return hotel;
     }
 
-    public HotelResponseDto mapToDto(Hotel hotel){
+    public HotelResponseDto mapToDto(Hotel hotel) {
         return new HotelResponseDto(
                 hotel.getId(),
                 hotel.getName(),
@@ -35,7 +39,7 @@ public class HotelMapper {
         );
     }
 
-    public HotelExtendedResponseDto mapToExtendedDto(Hotel hotel){
+    public HotelExtendedResponseDto mapToExtendedDto(Hotel hotel) {
         return new HotelExtendedResponseDto(
                 hotel.getId(),
                 hotel.getName(),
@@ -50,7 +54,7 @@ public class HotelMapper {
         );
     }
 
-    public List<HotelResponseDto> mapToDtoList(List<Hotel> hotels){
+    public List<HotelResponseDto> mapToDtoList(List<Hotel> hotels) {
         return hotels.stream()
                 .map(this::mapToDto)
                 .toList();

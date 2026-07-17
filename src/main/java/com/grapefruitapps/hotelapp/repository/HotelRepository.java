@@ -16,9 +16,10 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             SELECT h FROM Hotel h
             LEFT JOIN FETCH h.address
             LEFT JOIN FETCH h.contacts
+            LEFT JOIN FETCH h.schedule
             ORDER BY h.id
             """)
-    List<Hotel> getAllHotelsWithAddressesAndContacts();
+    List<Hotel> getAllHotels();
 
     @Query("""
             SELECT h FROM Hotel h
@@ -28,11 +29,13 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             LEFT JOIN FETCH h.amenities
             WHERE h.id = :id
             """)
-    Optional<Hotel> findHotelByIdWithAllData(@Param("id") Long id);
+    Optional<Hotel> getHotelByIdWithAllData(@Param("id") Long id);
 
     @Query("""
             SELECT DISTINCT h FROM Hotel h
             LEFT JOIN FETCH h.address ad
+            LEFT JOIN FETCH h.contacts c
+            LEFT JOIN FETCH h.schedule sc
             LEFT JOIN FETCH h.amenities am
             WHERE (:name IS NULL OR h.name = :name)
             AND (:brand IS NULL OR h.brand = :brand)
@@ -52,6 +55,7 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
     @Query("""
             SELECT h.brand, COUNT (h.id) FROM Hotel h
             GROUP BY h.brand
+            ORDER BY h.brand
             """)
     List<Object[]> countHotelsByBrands();
 
@@ -59,6 +63,7 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             SELECT ad.city, COUNT (h.id) FROM Hotel h
             INNER JOIN h.address ad
             GROUP BY ad.city
+            ORDER BY ad.city
             """)
     List<Object[]> countHotelsByCities();
 
@@ -66,6 +71,7 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             SELECT ad.country, COUNT (h.id) FROM Hotel h
             INNER JOIN h.address ad
             GROUP BY ad.country
+            ORDER BY ad.country
             """)
     List<Object[]> countHotelsByCountries();
 
@@ -73,6 +79,7 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             SELECT am.name, COUNT (h.id) FROM Hotel h
             INNER JOIN h.amenities am
             GROUP BY am.name
+            ORDER BY am.name
             """)
     List<Object[]> countHotelsByAmenities();
 }

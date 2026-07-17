@@ -12,9 +12,9 @@ public interface AmenityRepository extends JpaRepository<Amenity, Long> {
     @Modifying
     @Query(value = "INSERT INTO amenities (name, hotel_id) VALUES (:name, :hotelId)",
             nativeQuery = true)
-    void insertAmenities(@Param("name") String name, @Param("hotelId") Long hotelId);
+    void insertAmenityByHotelId(@Param("name") String name, @Param("hotelId") Long hotelId);
 
     @Modifying
     @Query("DELETE FROM Amenity a WHERE a.hotel.id = :hotelId")
-    void deleteByHotelId(@Param("hotelId") Long hotelId);
+    void deleteAmenitiesByHotelId(@Param("hotelId") Long hotelId);
 }

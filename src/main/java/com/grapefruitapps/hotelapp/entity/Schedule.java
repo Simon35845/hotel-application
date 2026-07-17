@@ -23,7 +23,8 @@ public class Schedule {
     @Column(name = "check_out")
     private LocalTime checkOut;
 
-    @OneToOne(mappedBy = "schedule")
+    @OneToOne
+    @JoinColumn(name = "hotel_id")
     private Hotel hotel;
 
     public Schedule(LocalTime checkIn, LocalTime checkOut) {

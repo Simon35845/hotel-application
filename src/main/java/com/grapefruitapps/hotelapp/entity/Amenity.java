@@ -19,7 +19,7 @@ public class Amenity {
     private String name;
 
     @ManyToOne
-    @JoinColumn(name = "hotel_id", nullable = false)
+    @JoinColumn(name = "hotel_id")
     private Hotel hotel;
 
     public Amenity(String name) {

@@ -76,7 +76,7 @@ public class GlobalExceptionHandler {
 
         if (errorMessage.contains("Key (name)")) {
             message = "This hotel name is already taken";
-        } else if (errorMessage.contains("Key (country, city, street, house_number)")) {
+        } else if (errorMessage.contains("Key (house_number, street, city, country)")) {
             message = "This address is already taken";
         } else if (errorMessage.contains("Key (email)")) {
             message = "This email is already taken";

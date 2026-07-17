@@ -21,7 +21,8 @@ public class Contacts {
     @Column(name = "email", nullable = false, unique = true, length = 100)
     private String email;
 
-    @OneToOne(mappedBy = "contacts")
+    @OneToOne
+    @JoinColumn(name = "hotel_id")
     private Hotel hotel;
 
     public Contacts(String phone, String email) {

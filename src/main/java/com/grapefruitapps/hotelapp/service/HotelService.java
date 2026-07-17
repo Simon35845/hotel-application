@@ -31,15 +31,15 @@ public class HotelService {
 
     public List<HotelResponseDto> getAllHotels() {
         log.info("Get all hotels");
-        List<Hotel> hotels = hotelRepository.getAllHotelsWithAddressesAndContacts();
+        List<Hotel> hotels = hotelRepository.getAllHotels();
 
         log.info("Found {} hotels", hotels.size());
         return hotelMapper.mapToDtoList(hotels);
     }
 
     public HotelExtendedResponseDto getHotelById(Long id) {
-        log.info("Finding hotel by id = {} ", id);
-        Hotel hotel = hotelRepository.findHotelByIdWithAllData(id).orElseThrow(
+        log.info("Get hotel by id = {} ", id);
+        Hotel hotel = hotelRepository.getHotelByIdWithAllData(id).orElseThrow(
                 () -> new EntityNotFoundException("Not found hotel by id = " + id)
         );
         log.info("Found hotel with id = {}, name = {}", id, hotel.getName());
@@ -83,11 +83,11 @@ public class HotelService {
             processedAmenities = processAmenities(amenities);
         }
 
-        amenityRepository.deleteByHotelId(hotelId);
+        amenityRepository.deleteAmenitiesByHotelId(hotelId);
 
         if (!processedAmenities.isEmpty()) {
             processedAmenities.forEach(string ->
-                    amenityRepository.insertAmenities(string, hotelId));
+                    amenityRepository.insertAmenityByHotelId(string, hotelId));
             log.info("{} amenities was added to hotel with id = {} ", processedAmenities.size(), hotelId);
         }
     }

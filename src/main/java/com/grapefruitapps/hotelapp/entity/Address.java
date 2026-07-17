@@ -7,8 +7,8 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "addresses", uniqueConstraints = {
-        @UniqueConstraint(name = "unique_address",
-                columnNames = {"country", "city", "street", "house_number"})
+        @UniqueConstraint(name = "uk_address",
+                columnNames = {"house_number", "street", "city", "country"})
 })
 @NoArgsConstructor
 @Getter
@@ -33,15 +33,16 @@ public class Address {
     @Column(name = "post_code", nullable = false, length = 10)
     private String postCode;
 
-    @OneToOne(mappedBy = "address")
+    @OneToOne
+    @JoinColumn(name = "hotel_id")
     private Hotel hotel;
 
     public Address(
             String houseNumber,
-                   String street,
-                   String city,
-                   String country,
-                   String postCode
+            String street,
+            String city,
+            String country,
+            String postCode
     ) {
         this.houseNumber = houseNumber;
         this.street = street;

@@ -25,19 +25,16 @@ public class Hotel {
     @Column(name = "brand", nullable = false, length = 50)
     private String brand;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    @JoinColumn(name = "address_id")
+    @OneToOne(mappedBy = "hotel", cascade = CascadeType.ALL)
     private Address address;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    @JoinColumn(name = "contacts_id")
+    @OneToOne(mappedBy = "hotel", cascade = CascadeType.ALL)
     private Contacts contacts;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    @JoinColumn(name = "schedule_id")
+    @OneToOne(mappedBy = "hotel", cascade = CascadeType.ALL)
     private Schedule schedule;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "hotel")
+    @OneToMany(mappedBy = "hotel")
     private List<Amenity> amenities = new ArrayList<>();
 
     public Hotel(
