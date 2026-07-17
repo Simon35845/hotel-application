@@ -107,7 +107,7 @@ public class HotelService {
     }
 
     private List<Object[]> switchHistogramMethod(String param) {
-        return switch (param) {
+        return switch (param.toLowerCase()) {
             case "brand" -> hotelRepository.countHotelsByBrands();
             case "city" -> hotelRepository.countHotelsByCities();
             case "country" -> hotelRepository.countHotelsByCountries();

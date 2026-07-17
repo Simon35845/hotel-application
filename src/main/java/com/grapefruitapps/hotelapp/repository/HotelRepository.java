@@ -37,11 +37,11 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             LEFT JOIN FETCH h.contacts c
             LEFT JOIN FETCH h.schedule sc
             LEFT JOIN FETCH h.amenities am
-            WHERE (:name IS NULL OR h.name = :name)
-            AND (:brand IS NULL OR h.brand = :brand)
-            AND (:city IS NULL OR ad.city = :city)
-            AND (:country IS NULL OR ad.country = :country)
-            AND (:amenity IS NULL OR am.name = :amenity)
+            WHERE (:name IS NULL OR LOWER(h.name) = LOWER(:name))
+            AND (:brand IS NULL OR LOWER(h.brand) = LOWER(:brand))
+            AND (:city IS NULL OR LOWER(ad.city) = LOWER(:city))
+            AND (:country IS NULL OR LOWER(ad.country) = LOWER(:country))
+            AND (:amenity IS NULL OR LOWER(am.name) = LOWER(:amenity))
             ORDER BY h.id
             """)
     List<Hotel> getHotelsByFilter(

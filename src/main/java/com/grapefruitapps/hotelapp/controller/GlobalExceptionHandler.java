@@ -71,21 +71,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<String> handleDataIntegrityViolation(DataIntegrityViolationException e) {
         log.error(e.toString());
-        String errorMessage = e.getMessage();
-        String message;
-
-        if (errorMessage.contains("Key (name)")) {
-            message = "This hotel name is already taken";
-        } else if (errorMessage.contains("Key (house_number, street, city, country)")) {
-            message = "This address is already taken";
-        } else if (errorMessage.contains("Key (email)")) {
-            message = "This email is already taken";
-        } else if (errorMessage.contains("Key (phone)")) {
-            message = "This phone is already taken";
-        } else {
-            message = "Data integrity violation";
-        }
-
+        String message = "Input data conflicts with existing data";
         return ResponseEntity.status(HttpStatus.CONFLICT).body(message);
     }
 }
