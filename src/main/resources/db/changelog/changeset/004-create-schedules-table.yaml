@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-schedules-table
+      author: grapefruitapps
+      changes:
+        - createTable:
+            tableName: schedules
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: check_in
+                  type: time
+                  constraints:
+                    nullable: false
+              - column:
+                  name: check_out
+                  type: time
+              - column:
+                  name: hotel_id
+                  type: bigint
+        - addForeignKeyConstraint:
+            constraintName: fk_schedules_hotels
+            baseTableName: schedules
+            baseColumnNames: hotel_id
+            referencedTableName: hotels
+            referencedColumnNames: id
+            onDelete: cascade
