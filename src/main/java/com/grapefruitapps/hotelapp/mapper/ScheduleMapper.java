@@ -12,16 +12,30 @@ public class ScheduleMapper {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
     public Schedule mapToEntity(ScheduleDto scheduleDto) {
-        return new Schedule(
-                LocalTime.parse(scheduleDto.checkIn(), FORMATTER),
-                LocalTime.parse(scheduleDto.checkOut(), FORMATTER)
-        );
+        LocalTime checkInTime = parseNullableString(scheduleDto.checkIn());
+        LocalTime checkOutTime = parseNullableString(scheduleDto.checkOut());
+        return new Schedule(checkInTime, checkOutTime);
     }
 
     public ScheduleDto mapToDto(Schedule schedule) {
-        return new ScheduleDto(
-                schedule.getCheckIn().format(FORMATTER),
-                schedule.getCheckOut().format(FORMATTER)
-        );
+        String checkIn = formatNullableTime(schedule.getCheckIn());
+        String checkOut = formatNullableTime(schedule.getCheckOut());
+        return new ScheduleDto(checkIn, checkOut);
+    }
+
+    private LocalTime parseNullableString(String timeString) {
+        if (timeString != null && !timeString.isBlank()) {
+            return LocalTime.parse(timeString, FORMATTER);
+        } else {
+            return null;
+        }
+    }
+
+    private String formatNullableTime(LocalTime time){
+        if (time != null) {
+            return time.format(FORMATTER);
+        } else {
+            return null;
+        }
     }
 }
